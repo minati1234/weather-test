@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>India Weather Hub — Home, About, Weather, City, Login ID &amp; Search</title>
+
+    <!-- Link our external CSS stylesheet for colors, layout, and design -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- ================================================================
+             TOP HEADER & NAVIGATION BAR
+             Order: Home | About | Weather | City | Login ID | Search
+             ================================================================ -->
+        <header class="site-header">
+            <div class="brand">
+                <h1>🌦️ India Weather Hub</h1>
+                <p>Tamil Nadu, Odisha &amp; Karnataka Live Weather</p>
+            </div>
+
+            <nav class="main-nav" aria-label="Primary navigation">
+                <a class="nav-link active" href="#section-home" data-section="section-home">🏠 Home</a>
+                <a class="nav-link" href="#section-about" data-section="section-about">ℹ️ About</a>
+                <a class="nav-link" href="#section-weather" data-section="section-weather">🌦️ Weather</a>
+                <a class="nav-link" href="#section-city" data-section="section-city">🏙️ City</a>
+                <a class="nav-link" href="#section-login" data-section="section-login">🔑 Login ID</a>
+                <a class="nav-link" href="#section-search" data-section="section-search">🔍 Search</a>
+            </nav>
+
+            <!-- Right-side Controls & User Status -->
+            <div class="header-actions">
+                <button id="unit-toggle-btn" class="btn" title="Switch between Celsius and Fahrenheit">
+                    🌡️ °C
+                </button>
+                <button id="theme-toggle-btn" class="btn" title="Switch Dark / Light theme">
+                    ☀️ Light
+                </button>
+                <div id="user-badge" class="user-badge hidden">
+                    <span id="logged-in-id"></span>
+                    <button id="logout-btn" class="btn btn-sm" title="Sign out">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ================================================================
+             1. HOME SECTION
+             ================================================================ -->
+        <section id="section-home" class="page-section">
+            <div class="hero-card">
+                <div class="hero-text">
+                    <span class="hero-pill">Live Satellite Weather • Free &amp; Beginner-Friendly</span>
+                    <h2>Welcome to India Weather Hub</h2>
+                    <p>
+                        Explore real-time temperature, humidity, wind speed, sunrise/sunset, and
+                        5-day forecasts across <strong>Tamil Nadu</strong>, <strong>Odisha</strong>,
+                        and <strong>Karnataka</strong>.
+                    </p>
+                    <div class="hero-buttons">
+                        <a class="btn btn-primary" href="#section-weather">🌦️ View Live Weather</a>
+                        <a class="btn" href="#section-city">🏙️ Explore Cities</a>
+                        <a class="btn" href="#section-login">🔑 Login ID</a>
+                        <a class="btn" href="#section-search">🔍 Search Bottom</a>
+                    </div>
+                </div>
+                <div class="hero-stats">
+                    <div class="mini-stat">
+                        <span class="mini-stat-num">3</span>
+                        <span class="mini-stat-label">Indian States</span>
+                    </div>
+                    <div class="mini-stat">
+                        <span class="mini-stat-num">9+</span>
+                        <span class="mini-stat-label">Tracked Cities</span>
+                    </div>
+                    <div class="mini-stat">
+                        <span class="mini-stat-num">5-Day</span>
+                        <span class="mini-stat-label">Live Forecast</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             2. ABOUT SECTION
+             ================================================================ -->
+        <section id="section-about" class="page-section">
+            <div class="section-intro">
+                <div>
+                    <h2>ℹ️ About India Weather Hub</h2>
+                    <p class="muted-text">A beginner-friendly coding project built to learn web development.</p>
+                </div>
+            </div>
+
+            <div class="about-grid">
+                <article class="about-card">
+                    <h3>🎯 Project Goal</h3>
+                    <p>
+                        Provides clean, real-time weather reports for major cities in
+                        <strong>Tamil Nadu</strong>, <strong>Odisha</strong>, and <strong>Karnataka</strong>,
+                        with 5-day forecasts and city search.
+                    </p>
+                </article>
+
+                <article class="about-card">
+                    <h3>🛠️ How It Is Built</h3>
+                    <ul>
+                        <li><strong>HTML (index.html)</strong>: Structures Home, About, Weather, City, Login ID &amp; Search.</li>
+                        <li><strong>CSS (styles.css)</strong>: Designs responsive cards, tables, navigation, and themes.</li>
+                        <li><strong>JavaScript (app.js)</strong>: Fetches live weather API data &amp; saves your Login ID.</li>
+                    </ul>
+                </article>
+
+                <article class="about-card">
+                    <h3>🛰️ Live Weather Data</h3>
+                    <p>
+                        Weather readings and GPS coordinates come from the free, open-source
+                        <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo API</a>
+                        with zero API keys required.
+                    </p>
+                </article>
+
+                <article class="about-card">
+                    <h3>🔑 About Login ID</h3>
+                    <p>
+                        Your <strong>Login ID</strong> personalizes your dashboard and saves your favorite
+                        cities locally in your browser using <code>localStorage</code>.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             3. WEATHER SECTION (Centerpiece in between Home/About and City/Login/Search)
+             ================================================================ -->
+        <section id="section-weather" class="page-section weather-centerpiece">
+            <div class="section-intro">
+                <div>
+                    <h2>🌦️ Live Weather Report</h2>
+                    <p id="last-updated" class="muted-text">Loading latest data...</p>
+                </div>
+                <button id="refresh-btn" class="btn btn-refresh" title="Fetch latest weather">
+                    🔄 Refresh Data
+                </button>
+            </div>
+
+            <!-- State Filter Tabs -->
+            <div class="toolbar" aria-label="State filter tabs">
+                <div class="state-tabs">
+                    <button class="btn active" data-filter="all">All States</button>
+                    <button class="btn" data-filter="Tamil Nadu">Tamil Nadu</button>
+                    <button class="btn" data-filter="Odisha">Odisha</button>
+                    <button class="btn" data-filter="Karnataka">Karnataka</button>
+                </div>
+            </div>
+
+            <!-- Quick Summary Banner -->
+            <div id="summary-bar" class="summary-bar" aria-label="Weather highlights"></div>
+
+            <!-- Main Weather Cards Container -->
+            <div id="weather-container">
+                <div class="status-banner">⏳ Fetching live weather reports...</div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             4. CITY SECTION (Saved Favorites & City Directory)
+             ================================================================ -->
+        <section id="section-city" class="page-section">
+            <div class="section-intro">
+                <div>
+                    <h2>🏙️ City Directory &amp; Favorites</h2>
+                    <p class="muted-text">
+                        View GPS coordinates and save your favorite cities to your Login ID.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Favorite Cities -->
+            <div class="city-block">
+                <h3>⭐ Saved Favorite Cities <span id="fav-owner-label" class="state-badge">Guest</span></h3>
+                <div id="favorites-grid" class="cards-grid">
+                    <div class="status-banner">Click ☆ Save on any city below to pin it here.</div>
+                </div>
+            </div>
+
+            <!-- Full City Directory Table -->
+            <div class="city-block">
+                <h3>📋 City Directory (Tamil Nadu, Odisha, Karnataka &amp; Searched Cities)</h3>
+                <div class="table-wrap">
+                    <table class="city-table">
+                        <thead>
+                            <tr>
+                                <th>City</th>
+                                <th>State / Region</th>
+                                <th>Coordinates (Lat, Lon)</th>
+                                <th>Live Temp</th>
+                                <th>Condition</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="city-directory-body">
+                            <tr><td colspan="6">Loading cities...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             5. LOGIN ID SECTION
+             ================================================================ -->
+        <section id="section-login" class="page-section">
+            <div class="section-intro">
+                <div>
+                    <h2>🔑 Login ID</h2>
+                    <p class="muted-text">Sign in with your Login ID to save and keep your favorite cities.</p>
+                </div>
+            </div>
+
+            <div class="login-section-card">
+                <!-- Shown when signed out -->
+                <form id="login-form" class="login-form">
+                    <div class="login-grid">
+                        <div class="form-group">
+                            <label for="login-id-input">Login ID</label>
+                            <input
+                                id="login-id-input"
+                                type="text"
+                                placeholder="e.g., arun_tn or student_01"
+                                required
+                                minlength="3"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="login-password-input">Password (Demo)</label>
+                            <input
+                                id="login-password-input"
+                                type="password"
+                                placeholder="Enter any password (min 4 chars)"
+                                required
+                                minlength="4"
+                            >
+                        </div>
+                    </div>
+
+                    <p id="login-error" class="error-msg" role="alert"></p>
+
+                    <div class="login-actions-row">
+                        <button type="submit" class="btn btn-primary">🔑 Sign In</button>
+                        <button type="button" id="demo-login-btn" class="btn">
+                            ⚡ Quick Demo Login (ID: student_01)
+                        </button>
+                    </div>
+
+                    <p class="login-note">
+                        Beginner Note: This demo login saves your Login ID and favorite cities locally in your browser.
+                    </p>
+                </form>
+
+                <!-- Shown when signed in -->
+                <div id="login-active-panel" class="login-active-panel hidden">
+                    <div>
+                        <h3 id="login-welcome-title">👤 Signed in</h3>
+                        <p class="muted-text">Your saved favorite cities in the City Directory are tied to this Login ID.</p>
+                    </div>
+                    <button type="button" id="section-logout-btn" class="btn remove-btn">Sign Out</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             6. SEARCH SECTION (At the bottom above footer)
+             ================================================================ -->
+        <section id="section-search" class="bottom-search-card" aria-label="Bottom city search">
+            <div class="bottom-search-header">
+                <h3>🔍 Search Any City Weather</h3>
+                <p class="muted-text">Enter a city name below to check live weather and add it to the City Directory.</p>
+            </div>
+
+            <form id="city-search-form" class="search-box bottom-search-form">
+                <input
+                    id="city-search-input"
+                    type="text"
+                    placeholder="Type city name (e.g., Salem, Rourkela, Hubballi, Kochi)..."
+                    aria-label="Search for a city"
+                >
+                <button type="submit" id="search-submit-btn" class="btn btn-primary">🔍 Search</button>
+            </form>
+
+            <div class="quick-chips" aria-label="Quick city examples">
+                <span class="muted-text">Try:</span>
+                <button type="button" class="btn btn-sm quick-city-chip" data-city="Salem">Salem</button>
+                <button type="button" class="btn btn-sm quick-city-chip" data-city="Rourkela">Rourkela</button>
+                <button type="button" class="btn btn-sm quick-city-chip" data-city="Hubballi">Hubballi</button>
+                <button type="button" class="btn btn-sm quick-city-chip" data-city="Kochi">Kochi</button>
+            </div>
+
+            <p id="search-error" class="error-msg" role="alert"></p>
+            <div id="search-result-preview" class="cards-grid" style="margin-top: 1rem;"></div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            India Weather Hub &bull; Home &bull; About &bull; Weather &bull; City &bull; Login ID &bull; Search
+        </footer>
+    </div>
+
+    <!-- Popup Modal for 5-Day Forecast -->
+    <div id="forecast-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-city-title">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modal-city-title">5-Day Forecast</h3>
+                <button id="modal-close-btn" class="btn" aria-label="Close modal">✕</button>
+            </div>
+            <div id="modal-forecast-list" class="forecast-list"></div>
+        </div>
+    </div>
+
+    <!-- Load our JavaScript file at the end so the HTML page loads quickly -->
+    <script src="app.js"></script>
+</body>
+</html>
